@@ -4,6 +4,10 @@ on:
   push:
     branches: ["main"]
 
+# This silences the deprecation warning and opts into the new standard
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 permissions:
   contents: read
   pages: write
@@ -17,9 +21,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install Node.js
-        uses: actions/setup-node@v4 # Fixed: was actions/checkout
+        uses: actions/setup-node@v4
         with:
-          node-version: 24 # Updated to 2026 standards
+          node-version: 24 
 
       - name: Install dependencies
         run: npm install
